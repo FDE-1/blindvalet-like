@@ -1,0 +1,27 @@
+{
+  "name": "tournament-director",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "start": "yarn workspace clock-service start",
+    "start:auth": "yarn workspace @demo/auth-service start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "eslint": "^9.39.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "ioredis": "^5.8.2",
+    "redis": "^5.10.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "packages/services/*"
+  ]
+}

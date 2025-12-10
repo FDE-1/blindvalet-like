@@ -1,0 +1,6 @@
+{
+  "name": "@demo/player-service",
+  "version": "1.0.0",
+  "description": "Manages player registration and status.",
+  "main": "index.js"
+}
