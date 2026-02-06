@@ -29,7 +29,13 @@ module.exports = [
       
       'import/no-unresolved': 'off',
 
-      'max-len': ['error', { code: 100, ignoreUrls: true }],
+      'max-len': ['error', { 
+        code: 120, 
+        ignoreUrls: true, 
+        ignoreStrings: true, 
+        ignoreTemplateLiterals: true, 
+        ignoreComments: true 
+      }],
       'indent': ['error', 2],
       'no-underscore-dangle': 'off',
     },

@@ -1,0 +1,12 @@
+{
+  "name": "@blindvalet/table-service",
+  "version": "1.0.0",
+  "main": "table.js",
+  "dependencies": {
+    "pg": "^8.17.2",
+    "ioredis": "^5.9.2",
+    "amqplib": "^0.10.9",
+    "redlock": "^5.0.0-beta.2",
+    "jsonwebtoken": "^9.0.3"
+  }
+}

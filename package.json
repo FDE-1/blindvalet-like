@@ -1,27 +1,37 @@
 {
   "name": "tournament-director",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Poker Tournament Management System",
+  "main": "packages/services/index.js",
+  "packageManager": "yarn@4.0.0",
   "private": true,
-  "scripts": {
-    "lint": "eslint .",
-    "start": "yarn workspace clock-service start",
-    "start:auth": "yarn workspace @demo/auth-service start"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
-  "dependencies": {
-    "eslint": "^9.39.1",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-plugin-import": "^2.32.0",
-    "ioredis": "^5.8.2",
-    "redis": "^5.10.0"
+  "scripts": {
+    "start": "node packages/services/index.js",
+    "lint": "eslint . --fix"
   },
   "workspaces": [
-    "packages/*",
+    "packages/common",
     "packages/services/*"
-  ]
+  ],
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "express": "^5.2.1",
+    "ioredis": "^5.9.2",
+    "jsonwebtoken": "^9.0.3",
+    "node-fetch": "2",
+    "pg": "^8.17.2",
+    "redis": "^5.10.0",
+    "redlock": "^5.0.0-beta.2"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.31.0"
+  }
 }

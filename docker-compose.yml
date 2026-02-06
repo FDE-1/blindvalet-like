@@ -1,0 +1,37 @@
+services:
+  # Valkey (Redis-compatible) for Redlock and real-time state
+  valkey:
+    image: valkey/valkey:7.2
+    container_name: poker-valkey
+    ports:
+      - "6379:6379"
+    restart: always
+
+  # RabbitMQ for event-driven communication
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: poker-mq
+    ports:
+      - "5672:5672"   # RabbitMQ port
+      - "15672:15672" # Management UI port
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    restart: always
+
+  # PostgreSQL for persistent storage
+  postgres:
+    image: postgres:15
+    container_name: poker-db
+    ports:
+      - "5444:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=poker_system
+    volumes:
+      - poker_db_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  poker_db_data:
